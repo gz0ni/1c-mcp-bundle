@@ -16,6 +16,16 @@ Traps and pitfalls the agent has stepped on in this project. Log a gotcha immedi
 
 <!-- New entries go here, newest first. -->
 
+### A role without configuration rights cannot start the client (2026-12-02)
+
+- `Головач Елена` (role `Студент`) hung on `Загрузка конфигурационной информации...`; the event log showed an access refusal for `ТонкийКлиент`, then `Нет прав на запуск с требуемым режимом основного окна`.
+- Root cause: `setForNewObjects=false` and no rights on `Configuration.<name>`.
+- Avoid: grant `ThinClient` and `MainWindowModeNormal`, and test every role with its own user.
+
+### Methodichka PDFs render without poppler on Windows (2026-12-02)
+
+- The `Read` tool cannot render PDF pages (`pdftoppm is not installed`).
+- Avoid: render with `py -3.13` and `pymupdf` (`page.get_pixmap(dpi=100).save(...)`), then read the PNG.
 ### `e1cib/data/Документ.X` does not create a new document (2026-12-02)
 
 - Testpilot `execute_command` with this link returned an already open document form; a test row was appended to an old payment (scratch copy only).
