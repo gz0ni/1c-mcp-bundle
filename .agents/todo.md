@@ -121,3 +121,15 @@ Task checklist. The agent maintains this file: creates items, marks them done, k
 ## Lab5 payment listing formatting (2026-11-21)
 
 - [x] Match the methodichka comments and query indentation, confirm formatting-only differences, and rerun posting and module checks.
+
+## Lab5 payment comment removal (2026-11-21)
+
+- [x] Remove comments from the payment object module and both query listings, update the project rules, and verify posting and syntax.
+
+## Lab5 expense without FIFO or LIFO (2026-11-21)
+
+- [x] Remove strategy selection and chronological ordering, restore the batch query separator, and verify expense and shortage behavior on a copy.
+
+## Lab5 single payment query (2026-11-21)
+
+- [x] Supply managed locks from payment rows directly, retain the single batch query, and verify posting and syntax.

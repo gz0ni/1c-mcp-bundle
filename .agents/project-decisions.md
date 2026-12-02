@@ -176,3 +176,9 @@ Recorded decisions and the reasoning behind them, so future work does not silent
 - Decision: adapt lab6 figures 2.1 and 2.3 for expense postings by copy and type. Lock the requested pairs, check balances at the payment moment, and consume lot quantities and amounts in the accounting policy order. FIFO is the default when no strategy is set.
 - Scope: existing posted payments were not reposted. The change updates the payment object module and its register list.
 - Evidence: red/green client test on a temporary database. Two out of two posted, the next one was refused, and FIFO, LIFO, separate types, repost and unpost passed. Live module check and export confirmed the changes.
+
+### Lab5 expense no longer applies an accounting policy (2026-11-21)
+
+- Decision: remove the policy lookup and chronological ordering from payment posting. Keep the expense allocation against available production lots and the shortage check by copy and type.
+- Reason: the user requested stock expense without FIFO or LIFO. Preserve the batch query separator and omit BSL comments.
+- Evidence: the client test refused an extra payment, preserved lot selection when the policy changed, and verified reposting and unposting. The live module check passed.

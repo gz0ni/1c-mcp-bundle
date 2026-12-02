@@ -28,7 +28,7 @@ Read these only when the task touches their area:
 - Read `.agents/*.md` before starting work; follow them.
 - Verify with the project's checks (see `.agents/commands.md`) before claiming work is complete.
 - Keep changes minimal and follow existing patterns.
-- Do not add comments unless requested.
+- Do not add code comments.
 - Do not commit, push, or create PRs without explicit user request.
 - UI text: Russian; code identifiers, commits, docs: English.
 - All text you write (answers, commits, docs) must follow `.agents/style.md`.

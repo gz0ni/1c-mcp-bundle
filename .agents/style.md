@@ -24,7 +24,7 @@ Writing rules for everything the agent produces: answers to the user, commit mes
 
 ## Code
 
-- No comments unless explicitly requested.
+- Do not add code comments.
 - Keep changes minimal; match existing patterns.
 - Never log or print secrets, keys, or tokens.
 
