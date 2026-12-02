@@ -16,6 +16,17 @@ Traps and pitfalls the agent has stepped on in this project. Log a gotcha immedi
 
 <!-- New entries go here, newest first. -->
 
+### `e1cib/data/Документ.X` does not create a new document (2026-12-02)
+
+- Testpilot `execute_command` with this link returned an already open document form; a test row was appended to an old payment (scratch copy only).
+- Avoid: create documents with the list form button `Создать` and check that the number is empty before filling.
+
+### `test` base needs a user, and `lab5/src` on Windows lags behind the base (2026-12-02)
+
+- `/DumpConfigToFiles` on a copy of `test` exited 1 with `Пользователь ИБ не идентифицирован`. `lab5/src` was dated 2026-11-11 and lacked the stock write-off already present in the lab5 base.
+- Root cause: `test` has users; `labN/` is gitignored, so sources do not travel between hosts with the base.
+- Avoid: log in to `test` with `/N Администратор` (empty password, omit `/P`). Dump the lab base before comparing code; do not trust `labN/src`.
+
 ### First macOS MCP startup can exceed the default Codex timeout (2026-11-18)
 
 - `uvx` needed to download a missing dependency, and the 12-second startup probe timed out. The warm MCP handshake succeeded with a longer deadline.

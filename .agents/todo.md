@@ -18,6 +18,10 @@ Task checklist. The agent maintains this file: creates items, marks them done, k
 
 ## Open
 
+- [x] lab5 base (2026-12-02): payments 1 and 2 reposted (payment 2 `GrrMonday` type changed to `Рембрант`), write-off movements verified. Payment 3 stays without a write-off by the user's decision. Backup: `lab5/evidence/before-repost-2026-12-02.1CD`.
+- [x] lab5 quick access (2026-12-02): favorites panel added on top (`Ext/ClientApplicationInterface.xml`) and register `ОстаткиПроизводств` starred for user `admin`; panel verified after restart. Backup: `lab5/evidence/before-favorites-2026-12-02.1CD`.
+- [x] lab5 (2026-12-02): refreshed `lab5/src` and `lab5/lab5-variant16.dt` from the live base; DT restore into a scratch base, `/CheckModules` and config comparison passed. Previous copies: `lab5/src-old-2026-11-11`, `lab5/lab5-variant16-old-2026-11-11.dt`.
+- [ ] lab5: a back-dated payment ignores later write-offs and can drive stock negative (reproduced on a copy: 2 in, 4 out).
 - [ ] Start `MCP_Toolkit.epf` inside 1C and confirm `1c-toolkit` connects on port 6003. **Blocked on macOS (2026-11-02):** the EPF's transport add-in is a Windows `PE32+` DLL, so the built-in server cannot load here. Do this on the Windows machine with `tools/MCP_Toolkit.epf`.
 - [ ] Add the Windows-MCP server when the Windows machine is set up (deliberately not in this repo yet). Same trip can close the `MCP_Toolkit` item.
 - [ ] Dump `lab1` configuration to `lab1/src` if it is going to be edited (no `src/` yet).
@@ -30,6 +34,8 @@ Task checklist. The agent maintains this file: creates items, marks them done, k
 - [ ] (none)
 
 ## Done
+
+- [x] Compared lab5 payment write-off with the teacher's `test` configuration (2026-12-02, code comparison plus live client run on scratch copies; real bases not changed). Dumped `test` to `test/src`; the previous dump is kept in `test/src-kinostudia-2026-11-06`.
 
 - [x] Remove the project-local desktop CLI and its bundled skills. Use Codex computer use for Windows desktop input.
 
