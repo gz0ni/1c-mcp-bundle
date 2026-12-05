@@ -90,3 +90,7 @@ Known bugs found in this project and how they were fixed, so they do not reappea
 ### Payment left stock available for repeated posting (2026-11-21)
 
 - Status: fixed for new and reposted payments in lab5. A regression test reproduced successful posting of a third unit after payment for both available units. The same test now checks the shortage refusal and lot movements.
+
+## Same copy with two types in one payment is under-written-off (2026-12-05, open, accepted)
+
+- Lab5 and lab6 FIFO/LIFO with totals `ПО Копия`: only one type is expensed, no message. See `project-decisions.md`.

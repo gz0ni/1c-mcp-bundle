@@ -143,3 +143,32 @@ Task checklist. The agent maintains this file: creates items, marks them done, k
 ## Lab5 single payment query (2026-11-21)
 
 - [x] Supply managed locks from payment rows directly, retain the single batch query, and verify posting and syntax.
+
+## Lab6 variant 16 (2026-12-03)
+
+- [x] Implement the managed lock and the average, FIFO and LIFO write-off in `Оплата` (PDF pp. 7, 9, 10, figures 2.1-2.3); add enum value `СтратегияУчета.ПоСредней`.
+- [x] Verify on a scratch copy: 28 posting scenarios, figure 2.4 amounts matched, module check clean, `lab6/lab6-variant16.dt` restores.
+- [x] Lab6 report delivered 2026-12-04 to `D:/Homework/3 курс/1/1с/6/` (DOCX, 15 pages, 10 screenshots, full `Оплата` module) with a matching `.dt`. The `.dt` holds three demo documents that the live `lab6` base does not. Sources: `lab6/report-work/`.
+
+## Peer review of `test` vs lab4 (2026-12-04)
+
+- [x] Compared a classmate's variant 15 lab4 (loaded into `test`) with `lab4` on scratch copies: dumps, module and config checks, live query run. Real bases not changed; `test/src` still holds the 2026-12-02 dump.
+- [ ] lab4 defects found, fix only on request: `Производство` posts an empty `ТипКопий`; role `Студент` has no configuration rights; `УстановкаЦен` form points to a missing `ПриСозданииНаСервере`; `РодительПриИзменении` hides `Группа`. `lab3/src` has the same `Производство` line.
+- [x] 2026-12-04: also compared the classmate's lab5 (loaded into `test`) with `lab5` on scratch copies: dump, checks, register lists, shortage refusal in the live client. Real bases not changed.
+- [ ] lab5 notes, fix only on request: payment 3 has no `Контрагент` and no write-off; `Оплата` goes beyond the lab5 methodichka (lock, lot write-off); the 2026-11-11 report predates later code changes.
+
+## Lab5 and lab6 single-level write-off loop (2026-12-05)
+
+- [x] Rewrite the lot write-off in `Оплата` after lab6 figure 2.3: totals `ПО Копия`, one `ВыборкаИтоги` loop. Lab6 keeps the user's lock position (average branch only). Module checks clean on both live bases; posting scenarios run on scratch copies. Backups: `labN/evidence/before-single-loop-2026-12-05.1CD`.
+- [x] `.dt` exports refreshed later the same day (see below); reports tracked separately.
+- [ ] Lab5 methodichka (figures 2.5-2.6) only checks the balance; the lot write-off in lab5 goes beyond it. Cut it only if the user says so.
+
+## Lab5 and lab6 payment as settlement document (2026-12-05)
+
+- [x] Widen the dimension type and write `Ссылка` in expense rows; module checks clean on both live bases.
+- [x] Reverted to the lot document at the user's request; lot order verified on scratch copies.
+
+## Lab5 and lab6 dt refresh (2026-12-05)
+
+- [x] Exported `labN-variant16.dt` from the live bases and copied them to the homework folders; restore, module check and module comparison passed. Previous files: `labN/evidence/old-*-2026-12-05.dt`.
+- [ ] Reports of lab5 and lab6 are outdated (code listings, code screenshots, lab5 text). The user declined the update for now. The lab6 dt no longer comes from the demo copy used for the report screenshots.

@@ -16,6 +16,22 @@ Traps and pitfalls the agent has stepped on in this project. Log a gotcha immedi
 
 <!-- New entries go here, newest first. -->
 
+### GUI processes started from a tool call die when the call returns (2026-12-04)
+
+- A Designer started with `Start-Process` was gone by the next step.
+- Avoid: start it with `Start-Process -Wait` in a background tool call. For 1C screenshots use `PrintWindow`; it ignores overlapping notifications.
+
+### Throwaway test modules fail only in a modal dialog (2026-12-03)
+
+- A test common module used for a scratch-copy run hung the client twice with no log: `Процедура Выполнить()` (reserved word) and `Новый Запрос(...).Выполнить()` (cannot chain on `Новый`).
+- Root cause: module compile errors show a modal window even with `-DisableStartupDialogs`.
+- Avoid: do not name procedures after keywords, assign the query to a variable first, and if the client does not exit, capture its window with `PrintWindow` before waiting longer.
+
+### `meta-edit add-enumValue` takes no position suffix (2026-12-03)
+
+- `-Value "ПоСредней >> before ФИФО"` wrote the whole string as the value name; only validation reported it.
+- Avoid: pass the bare name for enum values.
+
 ### A role without configuration rights cannot start the client (2026-12-02)
 
 - `Головач Елена` (role `Студент`) hung on `Загрузка конфигурационной информации...`; the event log showed an access refusal for `ТонкийКлиент`, then `Нет прав на запуск с требуемым режимом основного окна`.

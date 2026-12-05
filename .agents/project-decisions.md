@@ -17,6 +17,20 @@ Recorded decisions and the reasoning behind them, so future work does not silent
 
 <!-- New entries go here, newest first. -->
 
+### Lab6 report and its dt come from a demo copy of the base (2026-12-04)
+
+- Decision: build the report from the lab5 DOCX; take screenshots on a copy of `lab6` with two production lots and one payment of `Ледовое Побоище`; export the submitted `.dt` from that copy.
+- Reason: comparing the three strategies needs two lots, and the submitted base must match the screenshots. The live base stays unchanged.
+- Consequences: `lab6/lab6-variant16.dt` is the live base without demo documents; the homework `.dt` includes them, with policy `ФИФО`. Register list screenshots hide four columns.
+
+### Lab6 payment follows figures 2.1-2.3 with the copy type (2026-12-03)
+
+- Decision: replace the lab5 expense code in `Оплата` with the printed lock, average branch and FIFO/LIFO branch; keep the `ТипыКопии` dimension in the lock, joins, grouping and totals.
+- Reason: variant 16 (PDF p. 19) requires all three strategies. Enum value `ПоСредней` was added because the variant and figure 2.2 need it.
+- Deviations: `ЕСТЬNULL` on the balance quantity in the FIFO/LIFO query so a missing balance reports a shortage; no BSL comments.
+- Known behaviour of the printed code: average write-offs use an empty settlement document, so FIFO/LIFO posted after them for the same copy produces a negative expense row. Totals stay correct. Left as printed.
+- Evidence: `lab6/evidence/behavior-results.txt`, `lab6/evidence/live-data-results.txt`. Existing documents were not reposted. Backup: `lab6/evidence/before-lab6.1CD`.
+
 ### Preserve the user's lab3 DOCX layout for the lab4 report (2026-11-11)
 
 - Decision: use the supplied lab3 report as the layout authority; replace only its lab number, subject and body content.
@@ -182,3 +196,42 @@ Recorded decisions and the reasoning behind them, so future work does not silent
 - Decision: remove the policy lookup and chronological ordering from payment posting. Keep the expense allocation against available production lots and the shortage check by copy and type.
 - Reason: the user requested stock expense without FIFO or LIFO. Preserve the batch query separator and omit BSL comments.
 - Evidence: the client test refused an extra payment, preserved lot selection when the policy changed, and verified reposting and unposting. The live module check passed.
+
+## Lab5 type dimension is mandatory (2026-12-04)
+
+- Fact from the user: the balance register needs a third, type dimension (`ТипыКопии` for variant 16). It is required, not an addition beyond the methodichka, and applies to other variants too (variant 15 analog: `Звездность`).
+- `Отчет1` in lab5 was added at the teacher's request as a check; do not flag or remove it.
+
+## Write-off loop follows lab6 figure 2.3 literally (2026-12-05)
+
+- Decision: totals `ПО Копия`, a single `ВыборкаИтоги` loop and the printed shortage message in lab5 and lab6 `Оплата`; no nested grouping by `ТипыКопии`.
+- Reason: the user rejected the nested loop and asked for the methodichka form.
+- Consequence: if one payment holds the same copy with two types, FIFO/LIFO (lab6) and the lab5 write-off expense only `МАКСИМУМ(Количество)` of one type (3 of 6 in the scratch run). The average branch is correct.
+- Lab6 lock stays where the user moved it: average branch only, so FIFO/LIFO runs without a lock.
+
+## Expense rows record the payment as settlement document (2026-12-05)
+
+- Decision (user's request, lab5 and lab6): dimension `ОстаткиПроизводств.ДокументВзаиморасчетов` is `ДокументСсылка` (any document); the lot write-off writes `Ссылка`. The lab6 average branch still writes an empty `Производство` reference.
+- Consequence, shown on scratch copies: production lots are never reduced per document. A second FIFO payment (and lab5) takes the first lot again at its price; a second LIFO payment produces a negative expense row. Total balance and the shortage check stay correct.
+- Deviation from lab6 figure 2.3, which writes `ВыборкаДетали.ДокументВзаиморасчетов`.
+- Existing documents were not reposted. Backups: `labN/evidence/before-ref-dimension-2026-12-05.1CD`.
+
+## Expense rows go back to the lot document (2026-12-05)
+
+- Decision: the user reverted `Движение.ДокументВзаиморасчетов` to `ВыборкаДетали.ДокументВзаиморасчетов` in lab5 and lab6. The dimension type stays `ДокументСсылка`.
+- Evidence: scratch-copy run gave FIFO 20 then 40, LIFO 40 then 20. Supersedes the previous entry.
+
+## Lab6: user set `Ссылка` in both expense branches (2026-12-05)
+
+- The user edited lab6 `Оплата` in the Designer: average and FIFO/LIFO rows write `Ссылка`. Keep it; do not revert unless asked. `lab6/src` still holds the previous module.
+- A scratch-copy run repeats the earlier result: lots are not reduced (second FIFO payment costs 20 instead of 40, LIFO writes a negative row). Lab5 still writes the lot document.
+
+## Lab6: `Ссылка` in the average branch only (2026-12-05)
+
+- Decision (user): the average write-off writes `Ссылка`; FIFO/LIFO writes `ВыборкаДетали.ДокументВзаиморасчетов`. Supersedes the previous entry; `lab6/src` matches the base.
+- Scratch-copy run: FIFO 20 then 40, LIFO 40 then 20, average 30 and 30. Backup: `lab6/evidence/before-fifo-lot-2026-12-05.1CD`.
+
+## Lab6: the lock is in both write-off branches (2026-12-05)
+
+- Decision (user): FIFO/LIFO gets the same lock block as the average branch, right before reading the balance. Required by variant 16, item 1 (methodichka 6, p. 19). Supersedes the earlier note that FIFO/LIFO runs without a lock.
+- Scratch-copy run unchanged; module check clean. Backup: `lab6/evidence/before-fifo-lock-2026-12-05.1CD`.
